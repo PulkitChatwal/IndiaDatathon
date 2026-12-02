@@ -316,6 +316,27 @@ def build_blocks(c: dict) -> dict:
         for n, (title, text) in enumerate(steps, 1)
     ) + "</ol>"
 
+    # ---- partner conference -------------------------------------------
+    pe = c.get("partnerEvent")
+    if pe:
+        if not pe["url"].startswith("https://"):
+            sys.exit("partnerEvent.url must be an https:// link.")
+        b["partner_event"] = (
+            '<section class="partner-band" aria-labelledby="partner-title"><div class="wrap partner-inner">'
+            f'<div><p class="kicker">{e(pe["kicker"])}</p>'
+            f'<h2 class="partner-title" id="partner-title">{e(pe["title"])}</h2>'
+            f'<p class="partner-text">{e(pe["text"])} <span class="partner-note">{e(pe["note"])}</span></p></div>'
+            f'<a class="btn btn-ghost" href="{e(pe["url"])}" target="_blank" rel="noopener">{e(pe["linkLabel"])} {icon("external")}'
+            '<span class="sr-only"> (opens in a new tab)</span></a>'
+            "</div></section>"
+        )
+        b["partner_footer"] = (
+            f'<li><a href="{e(pe["url"])}" target="_blank" rel="noopener">{e(pe["footerLabel"])}'
+            '<span class="sr-only"> (opens in a new tab)</span></a></li>'
+        )
+    else:
+        b["partner_event"] = b["partner_footer"] = ""
+
     # ---- stats -----------------------------------------------------------
     b["stats"] = "".join(
         f'<li><strong>{e(s["value"])}</strong><span class="stat-label">{e(s["label"])}</span>'
