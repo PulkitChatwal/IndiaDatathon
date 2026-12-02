@@ -321,9 +321,17 @@ def build_blocks(c: dict) -> dict:
     if pe:
         if not pe["url"].startswith("https://"):
             sys.exit("partnerEvent.url must be an https:// link.")
+        if pe.get("logo") and not (SITE / pe["logo"]).exists():
+            sys.exit(f"partnerEvent.logo file missing: site/{pe['logo']}")
         b["partner_event"] = (
             '<section class="partner-band" aria-labelledby="partner-title"><div class="wrap partner-inner">'
-            '<div class="partner-copy">'
+            + (
+                f'<a class="partner-logo" href="{e(pe["url"])}" target="_blank" rel="noopener" aria-label="{e(pe.get("logoAlt", "International Health Dialogue"))}, conference tickets (opens in a new tab)">'
+                f'<img src="{e(pe["logo"])}" alt="" width="360" height="{e(pe.get("logoHeight", 329))}" decoding="async"></a>'
+                if pe.get("logo")
+                else ""
+            )
+            + '<div class="partner-copy">'
             f'<p class="partner-kicker">{e(pe["kicker"])}</p>'
             f'<h2 class="partner-title" id="partner-title">{e(pe["title"])}</h2>'
             f'<p class="partner-text">{e(pe["text"])}</p>'

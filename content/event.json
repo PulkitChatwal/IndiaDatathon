@@ -63,6 +63,9 @@
   "partnerEvent": {
     "_note": "The larger conference the datathon is associated with. Its ticket page sells conference passes, not datathon places. Remove this block to hide the band.",
     "kicker": "In association with International Health Dialogue",
+    "logo": "assets/logos/international-health-dialogue.webp",
+    "logoAlt": "The International Health Dialogue",
+    "_logo": "Official IHD logo as uploaded by the organiser on the IHD THIT 2027 ticket page, resized only.",
     "title": "IHD THIT 2027 · The Future of Trust",
     "text": "The 14th Transforming Healthcare with IT conference follows the datathon on 29–30 January 2027 at The Leela Ambience, Gurgaon, Delhi NCR.",
     "note": "Conference tickets are separate from datathon registration.",
