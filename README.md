@@ -19,14 +19,14 @@ Publish the `site/` folder only.
 
 ## Live site
 
-https://indiadatathon.org/ is served by GitHub Pages from the `main` branch of this repository
-(`CNAME` holds the domain). The build writes the page twice: `site/index.html` for local work and
-`index.html` at the repository root, the copy visitors get at the bare domain (its asset paths point
-into `site/assets/`). To publish changes: rebuild, commit, and push `main` (or run `./deploy.sh`).
+https://datathon.transformhealth-it.org/ is served by GitHub Pages from the `main` branch of this
+repository (`CNAME` holds the domain). It lives under the International Health Dialogue / THIT 2027
+website; the `datathon` subdomain of transformhealth-it.org has a DNS CNAME record pointing to
+`pulkitchatwal.github.io`, managed by the IHD team.
 
-The domain is registered with Wix; its DNS records at Wix point to GitHub Pages:
-four A records for the bare domain (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153)
-and a CNAME record `www` → `pulkitchatwal.github.io`.
+The build writes the page twice: `site/index.html` for local work and `index.html` at the
+repository root, the copy visitors get (its asset paths point into `site/assets/`). To publish
+changes: rebuild, commit, and push `main` (or run `./deploy.sh`).
 
 ## Make a change
 
