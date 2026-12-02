@@ -323,12 +323,17 @@ def build_blocks(c: dict) -> dict:
             sys.exit("partnerEvent.url must be an https:// link.")
         b["partner_event"] = (
             '<section class="partner-band" aria-labelledby="partner-title"><div class="wrap partner-inner">'
-            f'<div><p class="kicker">{e(pe["kicker"])}</p>'
+            '<div class="partner-copy">'
+            f'<p class="partner-kicker">{e(pe["kicker"])}</p>'
             f'<h2 class="partner-title" id="partner-title">{e(pe["title"])}</h2>'
-            f'<p class="partner-text">{e(pe["text"])} <span class="partner-note">{e(pe["note"])}</span></p></div>'
-            f'<a class="btn btn-ghost" href="{e(pe["url"])}" target="_blank" rel="noopener">{e(pe["linkLabel"])} {icon("external")}'
+            f'<p class="partner-text">{e(pe["text"])}</p>'
+            f'<p class="partner-note">{e(pe["note"])}</p></div>'
+            '<div class="partner-action">'
+            + (f'<span class="partner-badge"><span class="partner-dot" aria-hidden="true"></span>{e(pe["badge"])}</span>' if pe.get("badge") else "")
+            + (f'<p class="partner-date">{icon("calendar")}<span>{e(pe["dateLine"])}</span></p>' if pe.get("dateLine") else "")
+            + f'<a class="btn btn-primary btn-large partner-btn" href="{e(pe["url"])}" target="_blank" rel="noopener">{e(pe["linkLabel"])} {icon("arrow-right")}'
             '<span class="sr-only"> (opens in a new tab)</span></a>'
-            "</div></section>"
+            "</div></div></section>"
         )
         b["partner_footer"] = (
             f'<li><a href="{e(pe["url"])}" target="_blank" rel="noopener">{e(pe["footerLabel"])}'
